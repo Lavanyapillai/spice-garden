@@ -44,3 +44,17 @@ export const updateBookingStatus = (id, status) =>
 
 export const deleteBooking = (id) =>
     adminRequest(`/admin/bookings/${id}`, { method: 'DELETE' });
+// ---------- Admin: menu management ----------
+export const getAdminMenu = () => adminRequest('/admin/menu');
+
+export const addDish = (dish) =>
+    adminRequest('/admin/menu', { method: 'POST', body: JSON.stringify(dish) });
+
+export const editDish = (id, dish) =>
+    adminRequest(`/admin/menu/${id}`, { method: 'PUT', body: JSON.stringify(dish) });
+
+export const setDishVisibility = (id, isAvailable) =>
+    adminRequest(`/admin/menu/${id}/visibility`, { method: 'PATCH', body: JSON.stringify({ is_available: isAvailable }) });
+
+export const deleteDish = (id) =>
+    adminRequest(`/admin/menu/${id}`, { method: 'DELETE' });

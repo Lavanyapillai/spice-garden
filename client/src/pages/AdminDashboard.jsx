@@ -42,10 +42,10 @@ export default function AdminDashboard() {
     useEffect(() => { loadData(); }, [loadData]);
 
     // Shows a green/red message for 4 seconds
-    function flash(type, text) {
+        const flash = useCallback((type, text) => {
         setMessage({ type, text });
         setTimeout(() => setMessage(null), 4000);
-    }
+    }, []);
 
     // Confirm / Cancel / Restore
     async function handleStatus(booking, status) {
@@ -113,8 +113,9 @@ export default function AdminDashboard() {
                 {tab === 'bookings' && (
                     <BookingsTable bookings={data.bookings} onStatus={handleStatus} onDelete={handleDelete} />
                 )}
-                {tab === 'menu' && <MenuTable menu={data.menu} />}
-                {tab === 'categories' && <CategoriesTable categories={data.categories} />}
+                {tab === 'menu' && (
+                    <MenuTable categories={data.categories} flash={flash} onLogout={logout} onChanged={loadData} />
+                )}                {tab === 'categories' && <CategoriesTable categories={data.categories} />}
             </main>
         </div>
     );
