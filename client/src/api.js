@@ -2,17 +2,19 @@
 // src/api.js — every call from React to the Node API
 // =====================================================
 const API_URL = 'http://localhost:5050/api';
+const TOKEN_KEY = 'sg_admin_token';
 
 // Sends a request and returns the JSON reply (plus the status code)
 async function request(path, options = {}) {
     const response = await fetch(API_URL + path, {
-        headers: { 'Content-Type': 'application/json' },
-        ...options
+        ...options,
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }
     });
     const data = await response.json();
     return { status: response.status, ...data };
 }
 
+// ---------- Customer ----------
 export const getMenu = () => request('/menu');
 
 export const createBooking = (booking) =>
@@ -20,3 +22,25 @@ export const createBooking = (booking) =>
 
 export const getBookingStatus = (code, phone) =>
     request('/bookings/status?' + new URLSearchParams({ code, phone }));
+
+// ---------- Admin token (kept in the browser after login) ----------
+export const getToken   = () => localStorage.getItem(TOKEN_KEY);
+export const saveToken  = (token) => localStorage.setItem(TOKEN_KEY, token);
+export const clearToken = () => localStorage.removeItem(TOKEN_KEY);
+
+// Same as request(), but sends the token so the API knows we are admin
+function adminRequest(path, options = {}) {
+    return request(path, { ...options, headers: { Authorization: `Bearer ${getToken()}` } });
+}
+
+// ---------- Admin ----------
+export const adminLogin = (username, password) =>
+    request('/admin/login', { method: 'POST', body: JSON.stringify({ username, password }) });
+
+export const getOverview = () => adminRequest('/admin/overview');
+
+export const updateBookingStatus = (id, status) =>
+    adminRequest(`/admin/bookings/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) });
+
+export const deleteBooking = (id) =>
+    adminRequest(`/admin/bookings/${id}`, { method: 'DELETE' });

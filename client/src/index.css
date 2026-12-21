@@ -1,5 +1,5 @@
 /* =====================================================
-   src/index.css — Spice Garden design
+   src/index.css — Spice Garden design (website + admin)
    ===================================================== */
 :root {
     --primary: #d9822b;
@@ -25,9 +25,11 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Navbar ---------- */
 .navbar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 16px 6%; background: var(--dark); }
 .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--primary); }
-.nav-links { display: flex; gap: 28px; list-style: none; }
+.logo span { font-family: 'Poppins', sans-serif; font-size: 1rem; color: #f3ece4; margin-left: 6px; }
+.nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
 .nav-links a { color: #f3ece4; font-size: 0.95rem; }
 .nav-links a:hover { color: var(--primary); }
+.nav-links .nav-admin { border: 1px solid var(--primary); padding: 4px 14px; border-radius: 999px; }
 
 /* ---------- Moving offer banner ---------- */
 .offer-banner { background: var(--primary); color: var(--white); overflow: hidden; white-space: nowrap; padding: 8px 0; font-weight: 500; }
@@ -44,6 +46,8 @@ a { color: inherit; text-decoration: none; }
 .btn { display: inline-block; background: var(--primary); color: var(--white); border: none; padding: 12px 28px; border-radius: 999px; font: 500 1rem 'Poppins', sans-serif; cursor: pointer; transition: background 0.2s; }
 .btn:hover { background: var(--primary-dark); }
 .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); padding: 6px 16px; border-radius: 999px; font: 500 0.9rem 'Poppins', sans-serif; cursor: pointer; }
+.btn-outline:hover { background: var(--primary); color: var(--white); }
 
 /* ---------- Sections ---------- */
 .section { padding: 70px 6%; }
@@ -65,7 +69,7 @@ a { color: inherit; text-decoration: none; }
 .price { color: var(--primary); font-weight: 600; white-space: nowrap; }
 .menu-card p { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
 
-/* ---------- Forms (used in Part 6) ---------- */
+/* ---------- Forms ---------- */
 .booking-form, .status-form { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; font-weight: 500; }
 .field.full { grid-column: 1 / -1; }
@@ -78,7 +82,7 @@ a { color: inherit; text-decoration: none; }
 .message.success { background: #e6f4ea; color: var(--success); }
 .message.error { background: #fdecea; color: var(--error); }
 
-/* ---------- Booking status card (used in Part 6) ---------- */
+/* ---------- Booking status card ---------- */
 .status-card { max-width: 640px; margin: 24px auto 0; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 24px; }
 .status-card dl { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; }
 .status-card dt { color: var(--muted); }
@@ -95,4 +99,77 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 700px) {
     .nav-links { gap: 14px; font-size: 0.85rem; }
     .booking-form, .status-form { grid-template-columns: 1fr; }
+}
+/* =====================================================
+   ADMIN
+   ===================================================== */
+
+/* ---------- Admin login ---------- */
+.admin-login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+                    background: linear-gradient(rgba(31, 26, 23, 0.85), rgba(31, 26, 23, 0.85)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center / cover; }
+.admin-login-card { width: 100%; max-width: 400px; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 36px 32px; display: flex; flex-direction: column; gap: 16px; }
+.admin-login-card h1 { font-size: 1.8rem; color: var(--primary); }
+.admin-login-card h1 span { font-family: 'Poppins', sans-serif; font-size: 1rem; color: var(--dark); }
+.admin-login-card .subtitle { margin-bottom: 4px; }
+.back-link { text-align: center; color: var(--muted); font-size: 0.9rem; }
+.back-link:hover { color: var(--primary); }
+
+/* ---------- Admin layout ---------- */
+.admin-page { min-height: 100vh; background: var(--cream); }
+.admin-topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 4%; background: var(--dark); position: sticky; top: 0; z-index: 10; }
+.admin-topbar-right { display: flex; align-items: center; gap: 20px; color: #f3ece4; font-size: 0.95rem; }
+.admin-topbar-right a:hover { color: var(--primary); }
+.admin-main { padding: 28px 4% 60px; display: flex; flex-direction: column; gap: 20px; }
+
+/* ---------- Summary cards ---------- */
+.stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+.stat-card { display: flex; align-items: center; gap: 14px; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; border-left: 5px solid var(--primary); }
+.stat-card.pending { border-left-color: #e0a800; }
+.stat-card.confirmed { border-left-color: var(--success); }
+.stat-card.cancelled { border-left-color: var(--error); }
+.stat-icon { font-size: 1.8rem; }
+.stat-num { font-size: 1.8rem; font-weight: 600; color: var(--dark); line-height: 1.1; }
+.stat-label { color: var(--muted); font-size: 0.85rem; }
+
+/* ---------- Tabs ---------- */
+.admin-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+.admin-tab { background: var(--white); border: 1px solid var(--primary); color: var(--primary); padding: 8px 20px; border-radius: 999px; font: 500 0.95rem 'Poppins', sans-serif; cursor: pointer; }
+.admin-tab.active, .admin-tab:hover { background: var(--primary); color: var(--white); }
+
+/* ---------- Panel, toolbar and table ---------- */
+.admin-panel { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+.admin-toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.admin-toolbar input, .admin-toolbar select { font: inherit; font-size: 0.9rem; padding: 9px 14px; border: 1px solid #ddd2c6; border-radius: 10px; background: var(--white); }
+.admin-search { flex: 1; min-width: 220px; }
+.admin-count { color: var(--muted); font-size: 0.85rem; margin-left: auto; }
+.table-wrap { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.admin-table th { background: var(--dark); color: #f3ece4; text-align: left; padding: 12px; font-weight: 500; white-space: nowrap; }
+.admin-table th:first-child { border-top-left-radius: 10px; }
+.admin-table th:last-child { border-top-right-radius: 10px; }
+.admin-table th.sortable { cursor: pointer; user-select: none; }
+.admin-table th.sortable:hover { color: var(--primary); }
+.sort-arrow { font-size: 0.75rem; opacity: 0.8; }
+.admin-table td { padding: 12px; border-bottom: 1px solid #f0e8de; vertical-align: top; }
+.admin-table tbody tr:hover { background: #fdf9f4; }
+.admin-table .code { font-weight: 600; white-space: nowrap; }
+.cust-name { font-weight: 500; color: var(--dark); }
+.small { font-size: 0.8rem; color: var(--muted); }
+.note { font-style: italic; }
+.empty { padding: 30px; color: var(--muted); }
+.dish-cell { display: flex; align-items: center; gap: 10px; }
+.dish-cell img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; }
+code { background: #f3ece4; padding: 2px 8px; border-radius: 6px; font-size: 0.85rem; }
+
+/* ---------- Action buttons ---------- */
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn-sm { border: none; padding: 5px 12px; border-radius: 8px; font: 500 0.8rem 'Poppins', sans-serif; cursor: pointer; color: var(--white); }
+.btn-sm.confirm { background: var(--success); }
+.btn-sm.cancel { background: #d4a017; }
+.btn-sm.restore { background: #6b7280; }
+.btn-sm.delete { background: var(--error); }
+.btn-sm:hover { opacity: 0.85; }
+
+@media (max-width: 700px) {
+    .admin-topbar-right { gap: 10px; font-size: 0.8rem; }
 }
