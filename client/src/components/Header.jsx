@@ -1,6 +1,4 @@
-import { Link } from 'react-router-dom';
-
-// Navbar, moving offer banner and the big welcome section
+// Navbar, moving offer banner and the big welcome section (customer website only)
 export default function Header() {
     return (
         <>
@@ -11,7 +9,6 @@ export default function Header() {
                     <li><a href="#menu">Menu</a></li>
                     <li><a href="#book">Book a Table</a></li>
                     <li><a href="#status">My Booking</a></li>
-                    <li><Link to="/admin" className="nav-admin">Admin</Link></li>
                 </ul>
             </nav>
 
