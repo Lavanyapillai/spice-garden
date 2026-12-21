@@ -34,6 +34,7 @@ app.get('/api/health', async (req, res) => {
 // ---------- Menu APIs ----------
 app.use('/api/menu', require('./routes/menu'));
 app.use('/api/bookings', require('./routes/bookings'));
+app.use('/api/admin', require('./routes/admin'));
 // ---------- Unknown API address ----------
 app.use((req, res) => {
     res.status(404).json({ success: false, message: 'API not found' });
