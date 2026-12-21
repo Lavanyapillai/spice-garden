@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createBooking } from '../api';
-
+import TimeSlotSelect from './TimeSlotSelect';
 // The empty form: an OBJECT with one key for each field
 const EMPTY_FORM = {
     full_name: '',
@@ -21,8 +21,9 @@ export default function BookingForm() {
     // Runs every time the user types in a box
     function handleChange(event) {
         const { name, value } = event.target;
-        setForm({ ...form, [name]: value });          // copy the object, change one field
-        setErrors({ ...errors, [name]: undefined });  // remove that field's old mistake
+        const next = { ...form, [name]: value };      // copy the object, change one field
+        if (name === 'booking_date') next.booking_time = '';   // new date → choose the time again
+        setForm(next);        setErrors({ ...errors, [name]: undefined });  // remove that field's old mistake
     }
 
     // Runs when the user clicks "Book Now"
@@ -67,8 +68,8 @@ export default function BookingForm() {
                        onChange={handleChange} error={errors.guests} />
                 <Field label="Date" type="date" name="booking_date" min={today} value={form.booking_date}
                        onChange={handleChange} error={errors.booking_date} />
-                <Field label="Time" type="time" name="booking_time" value={form.booking_time}
-                       onChange={handleChange} error={errors.booking_time} />
+                                <TimeSlotSelect date={form.booking_date} guests={form.guests} value={form.booking_time}
+                                onChange={handleChange} error={errors.booking_time} />
 
                 <label className="field full">
                     <span>Special request (optional)</span>
