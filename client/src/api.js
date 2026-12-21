@@ -58,3 +58,6 @@ export const setDishVisibility = (id, isAvailable) =>
 
 export const deleteDish = (id) =>
     adminRequest(`/admin/menu/${id}`, { method: 'DELETE' });
+
+// Time slots for one date, with seats left
+export const getSlots = (date) => request('/bookings/slots?' + new URLSearchParams({ date }));

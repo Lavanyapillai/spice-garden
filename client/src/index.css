@@ -187,3 +187,8 @@ code { background: #f3ece4; padding: 2px 8px; border-radius: 6px; font-size: 0.8
 .admin-table tr.row-hidden td { opacity: 0.55; }
 .admin-table tr.row-hidden td:last-child { opacity: 1; }
 @media (max-width: 700px) { .dish-form-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Time slot dropdown ---------- */
+.field select { font: inherit; font-weight: 400; padding: 11px 14px; border: 1px solid #ddd2c6; border-radius: 10px; background: var(--white); }
+.field select:focus { outline: none; border-color: var(--primary); }
+.field select:disabled { background: #f5f1ec; color: var(--muted); }

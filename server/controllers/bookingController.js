@@ -4,6 +4,7 @@
 const Booking = require('../models/bookingModel');
 const { validateBooking, validateStatusQuery } = require('../validators/bookingValidator');
 const { makeCode } = require('../utils/helpers');
+const { checkSlot } = require('./slotController');
 
 // POST /api/bookings — make a booking
 async function createBooking(req, res) {
@@ -14,6 +15,12 @@ async function createBooking(req, res) {
     }
 
     try {
+        // NEW: is this slot real, not in the past, and not full?
+        const slotError = await checkSlot(data.booking_date, data.booking_time, data.guests);
+        if (slotError) {
+            return res.status(409).json({ success: false, message: slotError, errors: { booking_time: slotError } });
+        }
+
         const id = await Booking.create(data);
         res.status(201).json({
             success: true,
