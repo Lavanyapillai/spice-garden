@@ -6,6 +6,9 @@ const { requireAdmin } = require('../middleware/auth');
 const {
     login, me, getOverview, updateBookingStatus, deleteBooking
 } = require('../controllers/adminController');
+const {
+    listDishes, addDish, editDish, setVisibility, deleteDish
+} = require('../controllers/adminMenuController');
 
 const router = express.Router();
 
@@ -16,5 +19,12 @@ router.get('/me', me);                                     // who is logged in
 router.get('/overview', getOverview);                      // ALL the data
 router.patch('/bookings/:id/status', updateBookingStatus); // confirm / cancel / restore
 router.delete('/bookings/:id', deleteBooking);             // delete
+
+// ---------- Menu management ----------
+router.get('/menu', listDishes);                           // all dishes (visible + hidden)
+router.post('/menu', addDish);                             // add a dish
+router.put('/menu/:id', editDish);                         // edit a dish
+router.patch('/menu/:id/visibility', setVisibility);       // hide / show
+router.delete('/menu/:id', deleteDish);                    // delete a dish
 
 module.exports = router;
