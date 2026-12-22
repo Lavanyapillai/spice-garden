@@ -61,3 +61,6 @@ export const deleteDish = (id) =>
 
 // Time slots for one date, with seats left
 export const getSlots = (date) => request('/bookings/slots?' + new URLSearchParams({ date }));
+
+// All bookings for one phone number
+export const getMyBookings = (phone) => request('/bookings/my?' + new URLSearchParams({ phone }));
