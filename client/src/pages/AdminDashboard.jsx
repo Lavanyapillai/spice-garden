@@ -4,6 +4,7 @@ import { getOverview, updateBookingStatus, deleteBooking, clearToken } from '../
 import BookingsTable from '../components/admin/BookingsTable';
 import MenuTable from '../components/admin/MenuTable';
 import CategoriesTable from '../components/admin/CategoriesTable';
+import OrdersTable from '../components/admin/OrdersTable';
 
 // ARRAY of objects: the summary cards to show
 const CARDS = [
@@ -42,7 +43,7 @@ export default function AdminDashboard() {
     useEffect(() => { loadData(); }, [loadData]);
 
     // Shows a green/red message for 4 seconds
-        const flash = useCallback((type, text) => {
+    const flash = useCallback((type, text) => {
         setMessage({ type, text });
         setTimeout(() => setMessage(null), 4000);
     }, []);
@@ -70,6 +71,7 @@ export default function AdminDashboard() {
 
     // ARRAY of objects: the tabs and how many items each has
     const tabs = [
+        { key: 'orders',     label: '🛵 Orders' },
         { key: 'bookings',   label: 'Bookings',   count: data.bookings.length },
         { key: 'menu',       label: 'Menu',       count: data.menu.length },
         { key: 'categories', label: 'Categories', count: data.categories.length }
@@ -105,7 +107,7 @@ export default function AdminDashboard() {
                     {tabs.map(t => (
                         <button key={t.key} className={`admin-tab ${tab === t.key ? 'active' : ''}`}
                                 onClick={() => setTab(t.key)}>
-                            {t.label} ({t.count})
+                            {t.label}{t.count !== undefined && ` (${t.count})`}
                         </button>
                     ))}
                 </nav>
@@ -115,7 +117,9 @@ export default function AdminDashboard() {
                 )}
                 {tab === 'menu' && (
                     <MenuTable categories={data.categories} flash={flash} onLogout={logout} onChanged={loadData} />
-                )}                {tab === 'categories' && <CategoriesTable categories={data.categories} />}
+                )}
+                {tab === 'categories' && <CategoriesTable categories={data.categories} />}
+                {tab === 'orders' && <OrdersTable flash={flash} onLogout={logout} />}
             </main>
         </div>
     );

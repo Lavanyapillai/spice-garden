@@ -1,5 +1,6 @@
 // One dish card. "dish" is one OBJECT from the menu array.
-export default function MenuCard({ dish }) {
+// quantity = how many of this dish are in the cart (0 = none)
+export default function MenuCard({ dish, quantity, onAdd, onSetQty }) {
     return (
         <article className="menu-card">
             <img src={dish.image} alt={dish.name} loading="lazy" />
@@ -9,6 +10,18 @@ export default function MenuCard({ dish }) {
                     <span className="price">₹{dish.price}</span>
                 </div>
                 <p>{dish.description}</p>
+
+                <div className="menu-card-actions">
+                    {quantity > 0 ? (
+                        <div className="qty">
+                            <button onClick={() => onSetQty(dish.id, quantity - 1)} aria-label="Remove one">−</button>
+                            <span>{quantity}</span>
+                            <button onClick={() => onSetQty(dish.id, quantity + 1)} aria-label="Add one">+</button>
+                        </div>
+                    ) : (
+                        <button className="btn-outline" onClick={() => onAdd(dish)}>+ Add</button>
+                    )}
+                </div>
             </div>
         </article>
     );

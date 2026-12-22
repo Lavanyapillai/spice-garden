@@ -64,3 +64,15 @@ export const getSlots = (date) => request('/bookings/slots?' + new URLSearchPara
 
 // All bookings for one phone number
 export const getMyBookings = (phone) => request('/bookings/my?' + new URLSearchParams({ phone }));
+
+// ---------- Food orders ----------
+export const placeOrder = (order) =>
+    request('/orders', { method: 'POST', body: JSON.stringify(order) });
+
+export const trackOrders = (phone) => request('/orders/track?' + new URLSearchParams({ phone }));
+
+// Admin
+export const getAdminOrders = () => adminRequest('/admin/orders');
+
+export const updateOrderStatus = (id, status) =>
+    adminRequest(`/admin/orders/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) });
