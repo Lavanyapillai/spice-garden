@@ -15,4 +15,11 @@ async function findBookingsByPhone(phone) {
     return rows;
 }
 
-module.exports = { findBookingsByPhone };
+// The status of ONE order — only if the phone number matches (null if not)
+async function findOrderStatus(orderId, phone) {
+    const [rows] = await db.query(
+        'SELECT id, status, updated_at FROM orders WHERE id = ? AND phone = ?', [orderId, phone]);
+    return rows[0] || null;
+}
+
+module.exports = { findBookingsByPhone, findOrderStatus };

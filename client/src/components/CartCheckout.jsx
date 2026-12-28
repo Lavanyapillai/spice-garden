@@ -24,6 +24,8 @@ export default function CartCheckout({ cart }) {
                 setMessage({ type: 'success', text: `Order placed! Your order code is ${res.data.code}. Total: ₹${res.data.total}. Track it below with your phone number.` });
                 cart.clear();
                 setForm(EMPTY);
+                localStorage.setItem('sg_track_phone', form.phone.trim());                            // remember for tracking
+                window.dispatchEvent(new CustomEvent('sg-order-placed', { detail: form.phone.trim() })); // start live tracking
             } else {
                 setErrors(res.errors || {});
                 setMessage({ type: 'error', text: res.message });
