@@ -4,7 +4,7 @@ import { groupByCategory } from '../utils/groupByCategory';
 import MenuCard from './MenuCard';
 
 // Loads the menu from the Node API and shows it grouped by category
-export default function Menu() {
+export default function Menu({ cart }) {
     const [dishes, setDishes] = useState([]);      // ARRAY of dish objects
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -34,7 +34,10 @@ export default function Menu() {
                 <div key={category} className="menu-group">
                     <h3 className="menu-category">{category}</h3>
                     <div className="menu-grid">
-                        {items.map(dish => <MenuCard key={dish.id} dish={dish} />)}
+                        {items.map(dish => (
+                            <MenuCard key={dish.id} dish={dish} quantity={cart.cart[dish.id]?.quantity || 0}
+                                      onAdd={cart.add} onSetQty={cart.setQty} />
+                        ))}
                     </div>
                 </div>
             ))}

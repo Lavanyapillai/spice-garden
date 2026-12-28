@@ -10,7 +10,7 @@ const app = express();
 const PORT = process.env.PORT || 5050;
 
 // ---------- Settings ----------
-app.use(cors({ origin: 'http://localhost:5173' }));  // allow only our React site
+app.use(cors({ origin: (process.env.CLIENT_URL || 'http://localhost:5173').split(',') }));  // allowed websites
 app.use(express.json());                              // read JSON sent to the API
 
 // ---------- API 1: Health check (server + database) ----------
@@ -34,6 +34,7 @@ app.get('/api/health', async (req, res) => {
 // ---------- Menu APIs ----------
 app.use('/api/menu', require('./routes/menu'));
 app.use('/api/bookings', require('./routes/bookings'));
+app.use('/api/orders', require('./routes/orders'));     // food orders
 app.use('/api/admin', require('./routes/admin'));
 // ---------- Unknown API address ----------
 app.use((req, res) => {

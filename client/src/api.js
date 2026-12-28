@@ -1,7 +1,7 @@
 // =====================================================
 // src/api.js — every call from React to the Node API
 // =====================================================
-const API_URL = 'http://localhost:5050/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5050/api';
 const TOKEN_KEY = 'sg_admin_token';
 
 // Sends a request and returns the JSON reply (plus the status code)
@@ -61,3 +61,22 @@ export const deleteDish = (id) =>
 
 // Time slots for one date, with seats left
 export const getSlots = (date) => request('/bookings/slots?' + new URLSearchParams({ date }));
+
+// All bookings for one phone number
+export const getMyBookings = (phone) => request('/bookings/my?' + new URLSearchParams({ phone }));
+
+// ---------- Food orders ----------
+export const placeOrder = (order) =>
+    request('/orders', { method: 'POST', body: JSON.stringify(order) });
+
+export const trackOrders = (phone) => request('/orders/track?' + new URLSearchParams({ phone }));
+
+// Admin
+export const getAdminOrders = () => adminRequest('/admin/orders');
+
+export const updateOrderStatus = (id, status) =>
+    adminRequest(`/admin/orders/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) });
+
+// Live status of ONE order
+export const getOrderStatus = (code, phone) =>
+    request(`/orders/track/${encodeURIComponent(code)}?` + new URLSearchParams({ phone }));

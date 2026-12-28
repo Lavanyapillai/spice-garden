@@ -1,23 +1,22 @@
 import { useState } from 'react';
-import { getBookingStatus } from '../api';
+import { getMyBookings } from '../api';
+import { formatDate, formatTime } from '../utils/format';
 
-// Customer checks a booking with its code + phone number
+// Customer enters only their phone number and sees all their bookings
 export default function BookingStatus() {
-    const [code, setCode] = useState('');
     const [phone, setPhone] = useState('');
-    const [booking, setBooking] = useState(null);   // OBJECT with the booking details
+    const [bookings, setBookings] = useState(null);   // ARRAY of booking objects (null = not searched yet)
     const [error, setError] = useState('');
     const [checking, setChecking] = useState(false);
 
     async function handleSubmit(event) {
         event.preventDefault();
         setChecking(true);
-        setBooking(null);
+        setBookings(null);
         setError('');
-
         try {
-            const res = await getBookingStatus(code.trim(), phone.trim());
-            if (res.success) setBooking(res.data);
+            const res = await getMyBookings(phone.trim());
+            if (res.success) setBookings(res.bookings);
             else setError(res.message);
         } catch {
             setError('Could not reach the server. Is the Node API running?');
@@ -26,43 +25,48 @@ export default function BookingStatus() {
         }
     }
 
+    const upcoming = bookings ? bookings.filter(b => b.upcoming).reverse() : [];   // soonest first
+    const past = bookings ? bookings.filter(b => !b.upcoming) : [];
+
     return (
         <section id="status" className="section">
-            <h2 className="section-title">My Booking</h2>
-            <p className="center subtitle">Enter your booking code and phone number.</p>
+            <h2 className="section-title">My Bookings</h2>
+            <p className="center subtitle">Enter the phone number you used when booking.</p>
 
-            <form className="status-form" onSubmit={handleSubmit}>
-                <label className="field">
-                    <span>Booking code</span>
-                    <input value={code} onChange={e => setCode(e.target.value)} placeholder="e.g. SG-0001" required />
-                </label>
+            <form className="phone-form" onSubmit={handleSubmit}>
                 <label className="field">
                     <span>Phone number</span>
                     <input type="tel" maxLength={10} value={phone} onChange={e => setPhone(e.target.value)}
                            placeholder="10-digit phone" required />
                 </label>
-
-                {error && <p className="message error">{error}</p>}
-
-                <div className="form-actions">
-                    <button className="btn" disabled={checking}>
-                        {checking ? 'Checking...' : 'Check Booking'}
-                    </button>
-                </div>
+                <button className="btn" disabled={checking}>{checking ? 'Checking...' : 'Show my bookings'}</button>
             </form>
 
-            {booking && (
-                <div className="status-card">
-                    <dl>
-                        <dt>Code</dt>   <dd>{booking.code}</dd>
-                        <dt>Name</dt>   <dd>{booking.name}</dd>
-                        <dt>Date</dt>   <dd>{booking.date}</dd>
-                        <dt>Time</dt>   <dd>{String(booking.time).slice(0, 5)}</dd>
-                        <dt>Guests</dt> <dd>{booking.guests}</dd>
-                        <dt>Status</dt> <dd><span className={`badge ${booking.status}`}>{booking.status}</span></dd>
-                    </dl>
+            {error && <p className="message error center-msg">{error}</p>}
+
+            {bookings && (
+                <div className="my-bookings">
+                    <h3>Upcoming ({upcoming.length})</h3>
+                    {upcoming.length === 0 && <p className="muted">No upcoming bookings.</p>}
+                    {upcoming.map(b => <BookingCard key={b.code} b={b} />)}
+
+                    {past.length > 0 && <h3>Earlier ({past.length})</h3>}
+                    {past.map(b => <BookingCard key={b.code} b={b} past />)}
                 </div>
             )}
         </section>
+    );
+}
+
+// One booking shown as a card
+function BookingCard({ b, past }) {
+    return (
+        <div className={`booking-card ${past ? 'past' : ''}`}>
+            <div>
+                <strong>{formatDate(b.date)} · {formatTime(b.time)}</strong>
+                <div className="muted">{b.code} · {b.name} · {b.guests} {b.guests === 1 ? 'guest' : 'guests'}</div>
+            </div>
+            <span className={`badge ${b.status}`}>{b.status}</span>
+        </div>
     );
 }

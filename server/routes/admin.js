@@ -9,6 +9,7 @@ const {
 const {
     listDishes, addDish, editDish, setVisibility, deleteDish
 } = require('../controllers/adminMenuController');
+const { listOrders, updateOrderStatus } = require('../controllers/adminOrderController');
 
 const router = express.Router();
 
@@ -26,5 +27,9 @@ router.post('/menu', addDish);                             // add a dish
 router.put('/menu/:id', editDish);                         // edit a dish
 router.patch('/menu/:id/visibility', setVisibility);       // hide / show
 router.delete('/menu/:id', deleteDish);                    // delete a dish
+
+// ---------- Food orders ----------
+router.get('/orders', listOrders);                         // all orders + counts
+router.patch('/orders/:id/status', updateOrderStatus);     // move to the next step / cancel
 
 module.exports = router;
