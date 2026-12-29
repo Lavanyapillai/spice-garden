@@ -253,3 +253,7 @@ code { background: #f3ece4; padding: 2px 8px; border-radius: 6px; font-size: 0.8
 .toast { background: var(--dark); color: var(--white); padding: 12px 16px; border-radius: 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 2px; min-width: 260px; animation: slide-in 0.3s ease; }
 .toast span { font-size: 0.85rem; opacity: 0.85; }
 @keyframes slide-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- New order alert ---------- */
+.order-alert { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff4d6; border: 1px solid #f5d27a; color: #7a5200; padding: 12px 16px; border-radius: var(--radius); margin-bottom: 14px; font-weight: 500; animation: alert-pulse 1.5s ease-in-out 3; }
+@keyframes alert-pulse { 50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.25); } }
