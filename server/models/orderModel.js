@@ -6,7 +6,7 @@ const db = require('../db');
 // The dishes a customer wants to order (to get REAL prices from the database)
 async function findDishes(ids) {
     const [rows] = await db.query(
-        'SELECT id, name, price, is_available FROM menu_items WHERE id IN (?)', [ids]);
+        'SELECT id, name, price, is_available FROM menu_items WHERE id IN (?) AND deleted_at IS NULL', [ids]);
     return rows;
 }
 

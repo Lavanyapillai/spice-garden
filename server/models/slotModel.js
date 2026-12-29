@@ -8,7 +8,7 @@ async function guestsPerSlot(date) {
     const [rows] = await db.query(
         `SELECT TIME_FORMAT(booking_time, '%H:%i') AS time, SUM(guests) AS booked
          FROM reservations
-         WHERE booking_date = ? AND status <> 'cancelled'
+         WHERE booking_date = ? AND status <> 'cancelled' AND deleted_at IS NULL
          GROUP BY time`, [date]);
     return new Map(rows.map(r => [r.time, Number(r.booked)]));
 }

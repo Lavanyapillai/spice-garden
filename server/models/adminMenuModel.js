@@ -1,30 +1,33 @@
 // =====================================================
 // server/models/adminMenuModel.js — menu SQL for the admin
-// (shows ALL dishes, including hidden ones)
+// Shows all dishes (visible + hidden) that are NOT deleted.
+// Soft delete: "Delete" fills in deleted_at; the row stays in the table.
 // =====================================================
 const db = require('../db');
 
 const ADMIN_DISHES_SQL = `
     SELECT m.id, m.name, m.description, m.price, m.image, m.is_available,
-           m.category_id, c.name AS category_name
+           m.category_id, c.name AS category_name, m.created_at, m.updated_at
     FROM menu_items m
-    JOIN categories c ON c.id = m.category_id`;
+    JOIN categories c ON c.id = m.category_id
+    WHERE m.deleted_at IS NULL`;
 
-// Every dish (visible + hidden)
+// Every dish that is not deleted (visible + hidden)
 async function findAll() {
     const [rows] = await db.query(`${ADMIN_DISHES_SQL} ORDER BY c.sort_order, m.id`);
     return rows;
 }
 
-// One dish by id (null if not found)
+// One dish by id (null if not found or deleted)
 async function findById(id) {
-    const [rows] = await db.query(`${ADMIN_DISHES_SQL} WHERE m.id = ?`, [id]);
+    const [rows] = await db.query(`${ADMIN_DISHES_SQL} AND m.id = ?`, [id]);
     return rows[0] || null;
 }
 
-// Does this category exist? (true / false)
+// Does this category exist (and is not deleted)?
 async function categoryExists(categoryId) {
-    const [rows] = await db.query('SELECT id FROM categories WHERE id = ?', [categoryId]);
+    const [rows] = await db.query(
+        'SELECT id FROM categories WHERE id = ? AND deleted_at IS NULL', [categoryId]);
     return rows.length > 0;
 }
 
@@ -37,12 +40,12 @@ async function create(dish) {
     return result.insertId;
 }
 
-// Edit a dish, returns how many rows changed (0 = not found)
+// Edit a dish (updated_at changes by itself)
 async function update(id, dish) {
     const [result] = await db.query(
         `UPDATE menu_items
          SET category_id = ?, name = ?, description = ?, price = ?, image = ?
-         WHERE id = ?`,
+         WHERE id = ? AND deleted_at IS NULL`,
         [dish.category_id, dish.name, dish.description, dish.price, dish.image, id]);
     return result.affectedRows;
 }
@@ -50,13 +53,15 @@ async function update(id, dish) {
 // Hide (0) or show (1) a dish
 async function setAvailable(id, isAvailable) {
     const [result] = await db.query(
-        'UPDATE menu_items SET is_available = ? WHERE id = ?', [isAvailable ? 1 : 0, id]);
+        'UPDATE menu_items SET is_available = ? WHERE id = ? AND deleted_at IS NULL',
+        [isAvailable ? 1 : 0, id]);
     return result.affectedRows;
 }
 
-// Delete a dish forever
+// SOFT delete: the dish disappears everywhere, but the row stays with the delete time
 async function remove(id) {
-    const [result] = await db.query('DELETE FROM menu_items WHERE id = ?', [id]);
+    const [result] = await db.query(
+        'UPDATE menu_items SET deleted_at = NOW() WHERE id = ? AND deleted_at IS NULL', [id]);
     return result.affectedRows;
 }
 
