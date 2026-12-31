@@ -3,6 +3,7 @@
 // =====================================================
 const Order = require('../models/orderModel');
 const { makeOrderCode } = require('../utils/orderStatus');
+const { makeBill } = require('../utils/bill');
 
 // Check the order form; also joins repeated dishes (uses a MAP: dish id → quantity)
 function validateOrder(body) {
@@ -50,13 +51,17 @@ async function placeOrder(req, res) {
         }
 
         const items = usable.map(d => ({ id: d.id, name: d.name, price: Number(d.price), quantity: quantities.get(d.id) }));
-        order.total = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+        const bill = makeBill(items.reduce((sum, i) => sum + i.price * i.quantity, 0));   // GST + delivery
+        order.subtotal = bill.subtotal;
+        order.gst_amount = bill.gst;
+        order.delivery_fee = bill.delivery_fee;
+        order.total = bill.total;
 
         const id = await Order.create(order, items);
         res.status(201).json({
             success: true,
             message: 'Your order has been placed!',
-            data: { id, code: makeOrderCode(id), total: order.total, status: 'placed' }
+            data: { id, code: makeOrderCode(id), total: order.total, status: 'placed', bill, items, created_at: new Date() }
         });
     } catch (error) {
         console.error(error);
@@ -79,6 +84,7 @@ async function trackOrders(req, res) {
             success: true,
             orders: orders.map(o => ({
                 code: makeOrderCode(o.id), status: o.status, total: o.total,
+                subtotal: o.subtotal, gst_amount: o.gst_amount, delivery_fee: o.delivery_fee,
                 items: o.items, created_at: o.created_at
             }))
         });

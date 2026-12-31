@@ -16,9 +16,10 @@ async function create(order, items) {
     try {
         await conn.beginTransaction();
         const [result] = await conn.query(
-            `INSERT INTO orders (customer_name, phone, address, note, total)
-             VALUES (?, ?, ?, ?, ?)`,
-            [order.customer_name, order.phone, order.address, order.note, order.total]);
+            `INSERT INTO orders (customer_name, phone, address, note, subtotal, gst_amount, delivery_fee, total)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+            [order.customer_name, order.phone, order.address, order.note,
+             order.subtotal, order.gst_amount, order.delivery_fee, order.total]);
         const orderId = result.insertId;
 
         await conn.query(
@@ -49,10 +50,17 @@ async function attachItems(orders) {
             name: item.dish_name, price: Number(item.price), quantity: item.quantity
         });
     }
-    return orders.map(o => ({ ...o, total: Number(o.total), items: byOrder.get(o.id) || [] }));
+    return orders.map(o => ({
+        ...o,
+        total: Number(o.total),
+        subtotal: Number(o.subtotal ?? o.total),          // old orders: no GST saved
+        gst_amount: Number(o.gst_amount || 0),
+        delivery_fee: Number(o.delivery_fee || 0),
+        items: byOrder.get(o.id) || []
+    }));
 }
 
-const ORDER_COLUMNS = 'id, customer_name, phone, address, note, total, status, created_at, updated_at';
+const ORDER_COLUMNS = 'id, customer_name, phone, address, note, subtotal, gst_amount, delivery_fee, total, status, created_at, updated_at';
 
 // Customer: their orders, newest first
 async function findByPhone(phone) {
