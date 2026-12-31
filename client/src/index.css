@@ -332,3 +332,26 @@ code { background: #f3ece4; padding: 2px 8px; border-radius: 6px; font-size: 0.8
 /* ---------- Open now pill: label only, no weekly popup ---------- */
 .open-week { display: none !important; }
 .open-badge { cursor: default; pointer-events: none; }
+
+/* ---------- Menu search + veg filter ---------- */
+.menu-tools { position: sticky; top: 64px; z-index: 5; background: var(--cream); padding: 12px 0; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.menu-search { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 560px; background: var(--white); border: 1px solid #ddd2c6; border-radius: 999px; padding: 6px 14px; box-shadow: var(--shadow); }
+.menu-search input { flex: 1; border: none; outline: none; font: inherit; padding: 6px 0; background: transparent; }
+.menu-search button { border: none; background: #f3ece4; border-radius: 50%; width: 26px; height: 26px; cursor: pointer; color: var(--muted); }
+.menu-filters { display: flex; gap: 8px; }
+.chip { border: 1px solid var(--primary); background: var(--white); color: var(--primary); padding: 6px 16px; border-radius: 999px; font: 500 0.9rem 'Poppins', sans-serif; cursor: pointer; }
+.chip.active, .chip:hover { background: var(--primary); color: var(--white); }
+.menu-jump { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.menu-jump a { font-size: 0.8rem; padding: 3px 12px; border-radius: 999px; background: #f3ece4; color: var(--text); }
+.menu-jump a:hover { background: var(--primary); color: var(--white); }
+.menu-count { font-size: 0.85rem; color: var(--muted); }
+.link-btn { border: none; background: none; color: var(--primary); font: inherit; font-weight: 600; cursor: pointer; margin-left: 8px; text-decoration: underline; }
+.menu-empty { margin-top: 30px; }
+.menu-group { scroll-margin-top: 260px; }
+.veg-mark { display: inline-block; width: 14px; height: 14px; border: 2px solid; border-radius: 3px; margin-right: 8px; position: relative; vertical-align: middle; top: -2px; }
+.veg-mark::after { content: ''; position: absolute; inset: 2px; border-radius: 50%; background: currentColor; }
+.veg-mark.veg { color: #1e8e3e; }
+.veg-mark.nonveg { color: #b3261e; }
+.veg-toggle { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: 500; }
+.veg-toggle div { display: flex; gap: 8px; }
+@media (max-width: 700px) { .menu-tools { top: 56px; } }

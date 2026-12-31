@@ -94,7 +94,7 @@ export default function MenuTable({ categories, flash, onLogout, onChanged }) {
                                     <div className="dish-cell">
                                         {d.image && <img src={d.image} alt={d.name} />}
                                         <div>
-                                            <span className="cust-name">{d.name}</span>
+                                            <span className="cust-name">{d.is_veg !== undefined && <span className={Number(d.is_veg) ? "veg-mark veg" : "veg-mark nonveg"} />}{d.name}</span>
                                             <div className="small">{d.description}</div>
                                         </div>
                                     </div>

@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 
-const EMPTY = { name: '', category_id: '', price: '', image: '', description: '' };
+const EMPTY = { name: '', category_id: '', price: '', image: '', description: '', is_veg: 1 };
 
 // Form to ADD a new dish or EDIT an existing one
 // dish = null → add mode, dish = {...} → edit mode
 export default function DishForm({ dish, categories, onSave, onClose }) {
     const [form, setForm] = useState(dish ? {
         name: dish.name, category_id: dish.category_id, price: dish.price,
-        image: dish.image || '', description: dish.description || ''
+        image: dish.image || '', description: dish.description || '',
+        is_veg: Number(dish.is_veg ?? 1)
     } : EMPTY);
     const [errors, setErrors] = useState({});
     const [formError, setFormError] = useState('');   // message for the whole form
@@ -28,7 +29,7 @@ export default function DishForm({ dish, categories, onSave, onClose }) {
         setSaving(true);
         setFormError('');
         try {
-            const result = await onSave({ ...form, price: Number(form.price), category_id: Number(form.category_id) });
+            const result = await onSave({ ...form, price: Number(form.price), category_id: Number(form.category_id), is_veg: Number(form.is_veg) });
             if (result && result.errors) setErrors(result.errors);   // show the API's errors under each box
             if (result && !result.success) setFormError(result.message || 'Please fix the boxes marked in red');
         } catch {
@@ -66,6 +67,13 @@ export default function DishForm({ dish, categories, onSave, onClose }) {
                     <input name="image" value={form.image} onChange={change} placeholder="https://..." />
                     {errors.image && <small className="field-error">{errors.image}</small>}
                 </label>
+
+                <div className="veg-toggle">Type
+                    <div>
+                        <button type="button" className={`chip ${form.is_veg ? 'active' : ''}`} onClick={() => setForm({ ...form, is_veg: 1 })}>🟢 Veg</button>
+                        <button type="button" className={`chip ${!form.is_veg ? 'active' : ''}`} onClick={() => setForm({ ...form, is_veg: 0 })}>🔴 Non-veg</button>
+                    </div>
+                </div>
 
                 <label className="full">Description
                     <textarea name="description" rows="2" value={form.description} onChange={change} />
