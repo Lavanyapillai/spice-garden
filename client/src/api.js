@@ -89,3 +89,4 @@ export const restoreDish = (id) =>
 
 export const restoreBooking = (id) =>
     adminRequest(`/admin/trash/bookings/${id}/restore`, { method: 'PATCH' });
+export const getSalesStats = () => adminRequest('/admin/stats');

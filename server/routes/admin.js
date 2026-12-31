@@ -11,6 +11,7 @@ const {
 } = require('../controllers/adminMenuController');
 const { listOrders, updateOrderStatus } = require('../controllers/adminOrderController');
 const { listDeleted, restoreDish, restoreBooking } = require('../controllers/adminTrashController');
+const { getStats } = require("../controllers/adminStatsController");
 
 const router = express.Router();
 
@@ -37,5 +38,8 @@ router.patch('/orders/:id/status', updateOrderStatus);     // move to the next s
 router.get('/trash', listDeleted);                                 // deleted dishes + bookings
 router.patch('/trash/dishes/:id/restore', restoreDish);            // bring a dish back
 router.patch('/trash/bookings/:id/restore', restoreBooking);       // bring a booking back
+
+// ---------- Sales dashboard ----------
+router.get("/stats", getStats);   // sales numbers + charts
 
 module.exports = router;
