@@ -26,7 +26,7 @@ export default function TrackOrder() {
         const id = Date.now() + Math.random();
         setToasts(t => [...t, { id, text: `${m.icon} ${code}: ${m.title}`, sub: m.text }]);
         setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 7000);
-        showBrowserNotification(`Spice Garden · ${m.title}`, `${code}: ${m.text}`);
+        showBrowserNotification(`Pizza Express · ${m.title}`, `${code}: ${m.text}`);
     }, []);
 
     // Compare new statuses with the old ones; notify for every change

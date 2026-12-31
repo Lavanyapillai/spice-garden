@@ -52,7 +52,7 @@ export default function useNewOrderAlert(onLogout, bookings) {
             const codes = fresh.map(o => o.code);
             setNewOrders(list => [...list, ...codes]);
             if (audio.current) playDing(audio.current);
-            showBrowserNotification('Spice Garden · New order 🔔', `${codes.join(', ')} just came in`);
+            showBrowserNotification('Pizza Express · New order 🔔', `${codes.join(', ')} just came in`);
         } catch { /* server asleep or offline — try again next time */ }
     }, [onLogout]);
 
@@ -77,7 +77,7 @@ export default function useNewOrderAlert(onLogout, bookings) {
         const codes = fresh.map(b => b.code);
         setNewBookings(list => [...list, ...codes]);
         if (audio.current) playDing(audio.current);
-        showBrowserNotification('Spice Garden · New table booking 📅', `${codes.join(', ')} just booked a table`);
+        showBrowserNotification('Pizza Express · New table booking 📅', `${codes.join(', ')} just booked a table`);
     }, [bookings]);
 
     // Flash the browser tab title while there is anything new

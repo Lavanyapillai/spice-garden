@@ -36,7 +36,7 @@ export default function AdminLogin() {
     return (
         <div className="admin-login-page">
             <form className="admin-login-card" onSubmit={handleSubmit}>
-                <h1>Spice Garden <span>Admin</span></h1>
+                <h1>Pizza Express <span>Admin</span></h1>
                 <p className="subtitle">Log in to manage bookings and see all the data.</p>
 
                 <label className="field">

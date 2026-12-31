@@ -25,7 +25,7 @@ export default function Menu({ cart }) {
     return (
         <section id="menu" className="section">
             <h2 className="section-title">Our Menu</h2>
-            <p className="center subtitle">Freshly prepared, every day.</p>
+            <p className="center subtitle">Pizzas, pasta and desserts, made fresh to order.</p>
 
             {loading && <p className="center">Loading menu...</p>}
             {error && <p className="center error-text">{error}</p>}
