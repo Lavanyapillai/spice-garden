@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { placeOrder } from '../api';
+import { makeBill, FREE_DELIVERY_ABOVE } from '../utils/bill';
+import BillCard, { BillLines } from './BillCard';
 
 const EMPTY = { customer_name: '', phone: '', address: '', note: '' };
 
@@ -9,6 +11,10 @@ export default function CartCheckout({ cart }) {
     const [errors, setErrors] = useState({});
     const [message, setMessage] = useState(null);    // { type, text }
     const [placing, setPlacing] = useState(false);
+    const [placed, setPlaced] = useState(null);      // { order, customer } → shows the GST bill
+
+    const bill = makeBill(cart.total);               // preview only; the server makes the real bill
+    const toFree = FREE_DELIVERY_ABOVE - cart.total;
 
     const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -17,11 +23,13 @@ export default function CartCheckout({ cart }) {
         setPlacing(true);
         setErrors({});
         setMessage(null);
+        setPlaced(null);
         try {
             const items = cart.items.map(i => ({ id: i.id, quantity: i.quantity }));   // only ids + quantities
             const res = await placeOrder({ ...form, items });
             if (res.success) {
                 setMessage({ type: 'success', text: `Order placed! Your order code is ${res.data.code}. Total: ₹${res.data.total}. Track it below with your phone number.` });
+                setPlaced({ order: res.data, customer: form });
                 cart.clear();
                 setForm(EMPTY);
                 localStorage.setItem('sg_track_phone', form.phone.trim());                            // remember for tracking
@@ -43,9 +51,10 @@ export default function CartCheckout({ cart }) {
             <p className="center subtitle">Add dishes from the menu, then place your order for delivery.</p>
 
             {message && <p className={`message ${message.type} center-msg`}>{message.text}</p>}
+            {placed && <BillCard order={placed.order} customer={placed.customer} onClose={() => setPlaced(null)} />}
 
             {cart.items.length === 0 ? (
-                !message && <p className="center muted">Your cart is empty. <a href="#menu">Browse the menu</a></p>
+                !message && !placed && <p className="center muted">Your cart is empty. <a href="#menu">Browse the menu</a></p>
             ) : (
                 <div className="checkout">
                     <div className="cart-box">
@@ -60,7 +69,8 @@ export default function CartCheckout({ cart }) {
                                 <span className="price">₹{i.price * i.quantity}</span>
                             </div>
                         ))}
-                        <div className="cart-total"><span>Total</span><span>₹{cart.total}</span></div>
+                        <BillLines bill={bill} />
+                        {toFree > 0 && <p className="free-hint">Add ₹{toFree} more for FREE delivery 🛵</p>}
                         {errors.items && <small className="error-text">{errors.items}</small>}
                     </div>
 
@@ -69,7 +79,7 @@ export default function CartCheckout({ cart }) {
                         <Input label="Phone number" name="phone" type="tel" maxLength={10} value={form.phone} onChange={change} error={errors.phone} />
                         <Input label="Delivery address" name="address" value={form.address} onChange={change} error={errors.address} />
                         <Input label="Note for the kitchen (optional)" name="note" value={form.note} onChange={change} error={errors.note} required={false} />
-                        <button className="btn" disabled={placing}>{placing ? 'Placing order...' : `Place order · ₹${cart.total}`}</button>
+                        <button className="btn" disabled={placing}>{placing ? 'Placing order...' : `Place order · ₹${bill.total}`}</button>
                     </form>
                 </div>
             )}
