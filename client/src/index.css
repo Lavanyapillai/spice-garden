@@ -284,3 +284,19 @@ code { background: #f3ece4; padding: 2px 8px; border-radius: 6px; font-size: 0.8
 .hbar div { height: 100%; background: var(--primary); border-radius: 99px; }
 .status-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 800px) { .sales-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Opening hours ---------- */
+.open-badge-wrap { position: fixed; left: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.open-badge { display: flex; align-items: center; gap: 8px; border: none; cursor: pointer; padding: 9px 14px; border-radius: 99px; font-size: 0.85rem; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+.open-badge.is-open, .hours-now.is-open { background: #e6f4ea; color: #1e6b34; }
+.open-badge.is-closed, .hours-now.is-closed { background: #fdecea; color: #a3261b; }
+.open-badge .dot, .hours-now .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; display: inline-block; }
+.open-week { background: #fff; border-radius: var(--radius); box-shadow: 0 6px 20px rgba(0,0,0,0.15); padding: 12px 14px; min-width: 230px; font-size: 0.85rem; }
+.open-week strong { display: block; margin-bottom: 6px; }
+.open-week div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.open-week .today { font-weight: 700; color: var(--primary); }
+.hours-now { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; font-weight: 600; margin-bottom: 14px; }
+.hours-table input[type="time"] { padding: 6px 8px; border: 1px solid #ddd; border-radius: 8px; font: inherit; }
+.hours-table input[type="checkbox"] { width: 18px; height: 18px; }
+.hours-table .row-muted { opacity: 0.55; }
+.hours-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }

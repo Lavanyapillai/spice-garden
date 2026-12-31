@@ -5,9 +5,10 @@ const express = require('express');
 const { placeOrder, trackOrders } = require('../controllers/orderController');
 const { getOrderStatus } = require('../controllers/orderStatusController');
 
+const { requireOpen } = require('../middleware/requireOpen');
 const router = express.Router();
 
-router.post('/', placeOrder);                   // place an order
+router.post('/', requireOpen, placeOrder);                   // place an order
 router.get('/track', trackOrders);              // see all my orders by phone number
 router.get('/track/:code', getOrderStatus);     // NEW: live status of ONE order
 
