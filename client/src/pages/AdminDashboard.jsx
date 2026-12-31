@@ -5,6 +5,7 @@ import BookingsTable from '../components/admin/BookingsTable';
 import MenuTable from '../components/admin/MenuTable';
 import CategoriesTable from '../components/admin/CategoriesTable';
 import OrdersTable from '../components/admin/OrdersTable';
+import TrashTable from "../components/admin/TrashTable";
 import useNewOrderAlert from '../hooks/useNewOrderAlert';
 
 // ARRAY of objects: the summary cards to show
@@ -86,7 +87,8 @@ export default function AdminDashboard() {
         { key: 'bookings',   label: orderAlert.newBookings.length ? `Bookings 🔴 ${orderAlert.newBookings.length} new` : 'Bookings',
           count: data.bookings.length },
         { key: 'menu',       label: 'Menu',       count: data.menu.length },
-        { key: 'categories', label: 'Categories', count: data.categories.length }
+        { key: 'categories', label: 'Categories', count: data.categories.length },
+        { key: "trash", label: "♻️ Deleted" }
     ];
 
     return (
@@ -149,6 +151,7 @@ export default function AdminDashboard() {
                 )}
                 {tab === 'categories' && <CategoriesTable categories={data.categories} />}
                 {tab === 'orders' && <OrdersTable flash={flash} onLogout={logout} />}
+                {tab === "trash" && <TrashTable flash={flash} onLogout={logout} onChanged={loadData} />}
             </main>
         </div>
     );
