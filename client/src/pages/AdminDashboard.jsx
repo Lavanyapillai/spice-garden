@@ -98,7 +98,7 @@ export default function AdminDashboard() {
     return (
         <div className="admin-page">
             <header className="admin-topbar">
-                <div className="logo">Spice Garden <span>Admin</span></div>
+                <div className="logo">Pizza Express <span>Admin</span></div>
                 <div className="admin-topbar-right">
                     <Link to="/">View website</Link>
                     {!orderAlert.soundOn && (

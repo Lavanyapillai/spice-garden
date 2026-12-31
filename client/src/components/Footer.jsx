@@ -1,8 +1,8 @@
 export default function Footer() {
     return (
         <footer className="footer">
-            <span className="logo">Spice Garden</span>
-            <p>© {new Date().getFullYear()} Spice Garden Restaurant. Made by Lavanya Pillai & Manveer.</p>
+            <span className="logo">Pizza Express</span>
+            <p>© {new Date().getFullYear()} Pizza Express Restaurant. Made by Lavanya Pillai & Manveer.</p>
         </footer>
     );
 }

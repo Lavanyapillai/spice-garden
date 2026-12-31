@@ -13,7 +13,7 @@ export default function BillCard({ order, customer, onClose }) {
     return (
         <div className="bill-card" ref={cardRef}>
             <div className="bill-head">
-                <h3>🌿 Spice Garden</h3>
+                <h3>🍕 Pizza Express</h3>
                 <p className="muted">Tax Invoice · GSTIN: {GSTIN}</p>
             </div>
             <div className="bill-meta">
