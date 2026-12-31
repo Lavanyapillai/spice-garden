@@ -6,6 +6,7 @@ import MenuTable from '../components/admin/MenuTable';
 import CategoriesTable from '../components/admin/CategoriesTable';
 import OrdersTable from '../components/admin/OrdersTable';
 import TrashTable from "../components/admin/TrashTable";
+import SalesDashboard from "../components/admin/SalesDashboard";
 import useNewOrderAlert from '../hooks/useNewOrderAlert';
 
 // ARRAY of objects: the summary cards to show
@@ -83,6 +84,7 @@ export default function AdminDashboard() {
 
     // ARRAY of objects: the tabs and how many items each has
     const tabs = [
+        { key: "sales", label: "📊 Sales" },
         { key: 'orders',     label: orderAlert.newOrders.length ? `🛵 Orders 🔴 ${orderAlert.newOrders.length} new` : '🛵 Orders' },
         { key: 'bookings',   label: orderAlert.newBookings.length ? `Bookings 🔴 ${orderAlert.newBookings.length} new` : 'Bookings',
           count: data.bookings.length },
@@ -152,6 +154,7 @@ export default function AdminDashboard() {
                 {tab === 'categories' && <CategoriesTable categories={data.categories} />}
                 {tab === 'orders' && <OrdersTable flash={flash} onLogout={logout} />}
                 {tab === "trash" && <TrashTable flash={flash} onLogout={logout} onChanged={loadData} />}
+                {tab === "sales" && <SalesDashboard onLogout={logout} />}
             </main>
         </div>
     );
