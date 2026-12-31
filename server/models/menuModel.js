@@ -6,7 +6,7 @@ const db = require('../db');
 
 // Every dish together with its category (JOIN = combine 2 tables)
 const DISHES_SQL = `
-    SELECT m.id, m.name, m.description, m.price, m.image,
+    SELECT m.id, m.name, m.description, m.price, m.is_veg, m.image,
            c.slug AS category, c.name AS category_name
     FROM menu_items m
     JOIN categories c ON c.id = m.category_id

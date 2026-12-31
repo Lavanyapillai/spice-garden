@@ -52,13 +52,19 @@ export default function MenuTable({ categories, flash, onLogout, onChanged }) {
     const rows = category === 'all' ? menu : menu.filter(d => d.category_name === category);
     const hiddenCount = menu.filter(d => !d.is_available).length;
 
+    // Every category: the dashboard list PLUS any category a dish uses (MAP: id → category)
+    const allCategories = [...new Map(
+        [...(categories || []), ...menu.map(d => ({ id: d.category_id, name: d.category_name }))]
+            .map(c => [Number(c.id), { id: Number(c.id), name: c.name }])
+    ).values()];
+
     return (
         <section className="admin-panel">
             {editing && (
                 <DishForm
                     key={editing === 'new' ? 'new' : editing.id}
                     dish={editing === 'new' ? null : editing}
-                    categories={categories}
+                    categories={allCategories}
                     onSave={handleSave}
                     onClose={() => setEditing(null)}
                 />
@@ -88,7 +94,7 @@ export default function MenuTable({ categories, flash, onLogout, onChanged }) {
                                     <div className="dish-cell">
                                         {d.image && <img src={d.image} alt={d.name} />}
                                         <div>
-                                            <span className="cust-name">{d.name}</span>
+                                            <span className="cust-name">{d.is_veg !== undefined && <span className={Number(d.is_veg) ? "veg-mark veg" : "veg-mark nonveg"} />}{d.name}</span>
                                             <div className="small">{d.description}</div>
                                         </div>
                                     </div>

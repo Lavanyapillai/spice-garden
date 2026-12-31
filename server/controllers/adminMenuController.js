@@ -12,7 +12,8 @@ function validateDish(body) {
         description: String(body.description || '').trim(),
         image:       String(body.image || '').trim(),
         price:       Number(body.price),
-        category_id: Number(body.category_id)
+        category_id: Number(body.category_id),
+        is_veg:      [true, 1, "1"].includes(body.is_veg) ? 1 : 0       // 1 = veg, 0 = non-veg
     };
 
     if (dish.name.length < 2 || dish.name.length > 100)

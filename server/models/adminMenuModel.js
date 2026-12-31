@@ -6,7 +6,7 @@
 const db = require('../db');
 
 const ADMIN_DISHES_SQL = `
-    SELECT m.id, m.name, m.description, m.price, m.image, m.is_available,
+    SELECT m.id, m.name, m.description, m.price, m.is_veg, m.image, m.is_available,
            m.category_id, c.name AS category_name, m.created_at, m.updated_at
     FROM menu_items m
     JOIN categories c ON c.id = m.category_id
@@ -34,9 +34,9 @@ async function categoryExists(categoryId) {
 // Add a new dish, returns its new id
 async function create(dish) {
     const [result] = await db.query(
-        `INSERT INTO menu_items (category_id, name, description, price, image, is_available)
-         VALUES (?, ?, ?, ?, ?, 1)`,
-        [dish.category_id, dish.name, dish.description, dish.price, dish.image]);
+        `INSERT INTO menu_items (category_id, name, description, price, is_veg, image, is_available)
+         VALUES (?, ?, ?, ?, ?, ?, 1)`,
+        [dish.category_id, dish.name, dish.description, dish.price, dish.is_veg, dish.image]);
     return result.insertId;
 }
 
@@ -44,9 +44,9 @@ async function create(dish) {
 async function update(id, dish) {
     const [result] = await db.query(
         `UPDATE menu_items
-         SET category_id = ?, name = ?, description = ?, price = ?, image = ?
+         SET category_id = ?, name = ?, description = ?, price = ?, is_veg = ?, image = ?
          WHERE id = ? AND deleted_at IS NULL`,
-        [dish.category_id, dish.name, dish.description, dish.price, dish.image, id]);
+        [dish.category_id, dish.name, dish.description, dish.price, dish.is_veg, dish.image, id]);
     return result.affectedRows;
 }
 
