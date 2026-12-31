@@ -80,3 +80,12 @@ export const updateOrderStatus = (id, status) =>
 // Live status of ONE order
 export const getOrderStatus = (code, phone) =>
     request(`/orders/track/${encodeURIComponent(code)}?` + new URLSearchParams({ phone }));
+
+// ---------- Admin: deleted items (soft delete) ----------
+export const getTrash = () => adminRequest('/admin/trash');
+
+export const restoreDish = (id) =>
+    adminRequest(`/admin/trash/dishes/${id}/restore`, { method: 'PATCH' });
+
+export const restoreBooking = (id) =>
+    adminRequest(`/admin/trash/bookings/${id}/restore`, { method: 'PATCH' });
