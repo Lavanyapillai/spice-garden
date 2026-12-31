@@ -327,3 +327,8 @@ code { background: #f3ece4; padding: 2px 8px; border-radius: 6px; font-size: 0.8
 .hero { background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600') center / cover; }
 .admin-login-page { background: linear-gradient(rgba(31, 26, 23, 0.85), rgba(31, 26, 23, 0.85)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600') center / cover; }
 .footer-note { margin-top: 6px; font-size: 0.75rem; opacity: 0.7; }
+.dish-form { scroll-margin-top: 90px; }
+
+/* ---------- Open now pill: label only, no weekly popup ---------- */
+.open-week { display: none !important; }
+.open-badge { cursor: default; pointer-events: none; }

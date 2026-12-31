@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const EMPTY = { name: '', category_id: '', price: '', image: '', description: '' };
 
@@ -10,7 +10,15 @@ export default function DishForm({ dish, categories, onSave, onClose }) {
         image: dish.image || '', description: dish.description || ''
     } : EMPTY);
     const [errors, setErrors] = useState({});
+    const [formError, setFormError] = useState('');   // message for the whole form
     const [saving, setSaving] = useState(false);
+    const formRef = useRef(null);
+
+    // When the form opens, scroll up to it and put the cursor in the first box
+    useEffect(() => {
+        formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        formRef.current?.querySelector('input')?.focus({ preventScroll: true });
+    }, []);
 
     // Update one field of the form OBJECT
     const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -18,14 +26,22 @@ export default function DishForm({ dish, categories, onSave, onClose }) {
     async function submit(e) {
         e.preventDefault();
         setSaving(true);
-        const result = await onSave({ ...form, price: Number(form.price), category_id: Number(form.category_id) });
-        setSaving(false);
-        if (result && result.errors) setErrors(result.errors);   // show the API's errors under each box
+        setFormError('');
+        try {
+            const result = await onSave({ ...form, price: Number(form.price), category_id: Number(form.category_id) });
+            if (result && result.errors) setErrors(result.errors);   // show the API's errors under each box
+            if (result && !result.success) setFormError(result.message || 'Please fix the boxes marked in red');
+        } catch {
+            setFormError('Could not reach the server. Please try again.');
+        } finally {
+            setSaving(false);
+        }
     }
 
     return (
-        <form className="dish-form" onSubmit={submit}>
+        <form className="dish-form" onSubmit={submit} ref={formRef}>
             <h3>{dish ? `Edit: ${dish.name}` : 'Add a new dish'}</h3>
+            {formError && <p className="message error">{formError}</p>}
 
             <div className="dish-form-grid">
                 <label>Dish name
