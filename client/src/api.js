@@ -90,3 +90,5 @@ export const restoreDish = (id) =>
 export const restoreBooking = (id) =>
     adminRequest(`/admin/trash/bookings/${id}/restore`, { method: 'PATCH' });
 export const getSalesStats = () => adminRequest('/admin/stats');
+export const getHours = () => fetch(`${API_URL}/hours`).then(r => r.json());
+export const saveHours = (hours) => adminRequest('/admin/hours', { method: 'PUT', body: JSON.stringify({ hours }) });

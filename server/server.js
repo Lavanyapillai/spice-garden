@@ -35,6 +35,7 @@ app.get('/api/health', async (req, res) => {
 app.use('/api/menu', require('./routes/menu'));
 app.use('/api/bookings', require('./routes/bookings'));
 app.use('/api/orders', require('./routes/orders'));     // food orders
+app.use('/api/hours', require('./routes/hours'));
 app.use('/api/admin', require('./routes/admin'));
 // ---------- Unknown API address ----------
 app.use((req, res) => {

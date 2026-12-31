@@ -1,3 +1,4 @@
+import OpenBadge from "./OpenBadge";
 // Navbar, moving offer banner and the big welcome section
 export default function Header({ cartCount = 0 }) {
     return (
@@ -31,6 +32,7 @@ export default function Header({ cartCount = 0 }) {
                         <a href="#book" className="btn btn-light">Book a Table</a>
                     </div>
                 </div>
+                <OpenBadge />
             </header>
         </>
     );

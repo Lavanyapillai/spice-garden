@@ -12,6 +12,7 @@ const {
 const { listOrders, updateOrderStatus } = require('../controllers/adminOrderController');
 const { listDeleted, restoreDish, restoreBooking } = require('../controllers/adminTrashController');
 const { getStats } = require("../controllers/adminStatsController");
+const { saveHours } = require("../controllers/hoursController");
 
 const router = express.Router();
 
@@ -41,5 +42,8 @@ router.patch('/trash/bookings/:id/restore', restoreBooking);       // bring a bo
 
 // ---------- Sales dashboard ----------
 router.get("/stats", getStats);   // sales numbers + charts
+
+// ---------- Opening hours ----------
+router.put("/hours", saveHours);   // save all 7 days
 
 module.exports = router;
